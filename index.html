@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Happy New Year 2027</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;align-items:center;padding:18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f8f6f0;background:radial-gradient(circle at 50% 12%,rgba(255,217,125,.18),transparent 45%),radial-gradient(circle at 15% 85%,rgba(103,245,255,.14),transparent 42%),linear-gradient(165deg,#060916 0%,#101b36 55%,#070b18 100%);overflow-x:hidden}
+#fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.overlay{position:fixed;left:0;top:0;right:0;bottom:0;z-index:30;display:none;flex-direction:column;justify-content:center;align-items:center;background:rgba(5,8,20,.93);padding:20px;text-align:center;cursor:pointer}
+.overlay.show{display:flex}
+.ov-lbl{font-size:15px;letter-spacing:3px;text-transform:uppercase;color:#67f5ff;margin-bottom:12px}
+.ov-num{font-size:120px;font-weight:900;line-height:1;color:#ffd97d;text-shadow:0 0 32px rgba(255,217,125,.75)}
+.ov-num.pop{animation:pop .85s ease-out}
+.ov-tip{margin-top:22px;font-size:13px;color:#aeb7d0}
+@keyframes pop{0%{transform:scale(1.4);opacity:.25}100%{transform:scale(1);opacity:1}}
+.card{position:relative;z-index:10;width:100%;max-width:420px;background:rgba(10,16,34,.84);border:1px solid rgba(255,217,125,.38);border-radius:26px;padding:22px 18px 20px;text-align:center;box-shadow:0 22px 54px rgba(0,0,0,.6)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.badge{display:inline-block;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#ffd97d;border:1px solid rgba(255,217,125,.35);background:rgba(255,217,125,.08);padding:5px 10px;border-radius:999px}
+.langs{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:2px}
+.lbtn{border:none;background:transparent;color:#cdd5ec;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer}
+.lbtn.on{background:#ffd97d;color:#111526}
+.year{font-size:62px;font-weight:900;line-height:1;letter-spacing:3px;color:#ffd97d;text-shadow:0 0 22px rgba(255,217,125,.45)}
+h1{font-size:24px;font-weight:700;color:#fff0c2;margin:8px 0 12px}
+.ring{width:106px;height:106px;margin:0 auto 12px}
+.ring svg{width:100%;height:100%;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.to{font-size:21px;font-weight:700;color:#fff;margin-bottom:6px;word-break:break-word}
+.msg{font-size:15px;line-height:1.55;color:#e6e9f5;margin-bottom:16px;white-space:pre-line;word-break:break-word}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.btn{border:none;border-radius:13px;padding:12px 8px;font-size:14px;font-weight:700;cursor:pointer}
+.btn:active{transform:scale(.96)}
+.gold{color:#111526;background:linear-gradient(135deg,#fff0ba,#ffd97d 55%,#f4a940)}
+.cyan{color:#06131c;background:linear-gradient(135deg,#a8f9ff,#67f5ff)}
+.ghost{color:#fff0c2;background:rgba(255,255,255,.09);border:1px solid rgba(255,217,125,.35);padding:10px 8px;font-size:13px}
+.green{color:#041d0d;background:linear-gradient(135deg,#4ef088,#25d366);padding:10px 8px;font-size:13px}
+.toast{font-size:12px;color:#67f5ff;min-height:18px;margin-bottom:8px;word-break:break-all}
+.ed{background:rgba(4,8,18,.6);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:11px 13px;text-align:left}
+.ed-btn{width:100%;background:none;border:none;color:#ffd97d;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.ed-box{display:grid;gap:9px;margin-top:10px}
+.hide{display:none}
+label{display:block;font-size:12px;color:#bcc6e0;margin-bottom:3px}
+input,textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#0b1224;color:#fff;font-size:14px;font-family:inherit}
+textarea{min-height:64px;resize:vertical}
+.rst{background:transparent;border:1px solid rgba(255,255,255,.22);color:#cdd5ec;font-size:12px;padding:6px 10px;border-radius:8px;cursor:pointer;justify-self:start}
+.hint{margin-top:10px;font-size:11px;color:rgba(230,233,245,.58)}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="overlay" id="overlay">
+  <div class="ov-lbl" id="ovLbl">Welcoming 2027 in</div>
+  <div class="ov-num" id="ovNum">10</div>
+  <div class="ov-tip" id="ovTip">Tap anywhere to close</div>
+</div>
+<main class="card" id="card">
+  <div class="top">
+    <span class="badge" id="badge">New Dawn &#8226; 2027</span>
+    <div class="langs">
+      <button type="button" class="lbtn on" id="bEn">EN</button>
+      <button type="button" class="lbtn" id="bHi">Hinglish</button>
+    </div>
+  </div>
+  <div class="year">2027</div>
+  <h1 id="head">Happy New Year</h1>
+  <div class="ring">
+    <svg viewBox="0 0 140 140">
+      <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,217,125,.5)" stroke-width="1.4" stroke-dasharray="5 5"/>
+      <circle cx="70" cy="70" r="42" fill="none" stroke="rgba(103,245,255,.45)" stroke-width="1.2"/>
+      <polygon points="70,12 83,55 128,70 83,85 70,128 57,85 12,70 57,55" fill="rgba(255,217,125,.16)" stroke="#ffd97d" stroke-width="1.6"/>
+      <circle cx="70" cy="70" r="10" fill="#ffd97d"/>
+    </svg>
+  </div>
+  <div class="to" id="toTxt">Dear Friend</div>
+  <p class="msg" id="msgTxt">May this year bring bold breakthroughs, calm nights, unshakeable health, and moments that stay forever.</p>
+  <div class="row">
+    <button type="button" class="btn gold" id="bFire">Launch Fireworks</button>
+    <button type="button" class="btn cyan" id="bCd">10s Countdown</button>
+  </div>
+  <div class="row">
+    <button type="button" class="btn ghost" id="bCopy">Copy Link</button>
+    <button type="button" class="btn green" id="bWa">WhatsApp</button>
+  </div>
+  <div class="toast" id="toast"></div>
+  <section class="ed">
+    <button type="button" class="ed-btn" id="bEd"><span>Customize Name &amp; Message</span><span id="edArr">&#9662;</span></button>
+    <div class="ed-box hide" id="edBox">
+      <div>
+        <label for="inName">Recipient Name</label>
+        <input id="inName" type="text" value="Friend" maxlength="40">
+      </div>
+      <div>
+        <label for="inMsg">Wish Message</label>
+        <textarea id="inMsg" maxlength="220"></textarea>
+      </div>
+      <button type="button" class="rst" id="bRst">Reset Message</button>
+    </div>
+  </section>
+  <div class="hint">Tap outside the card for fireworks</div>
+</main>
+<script>
+(function () {
+  var toast = document.getElementById("toast");
+  window.onerror = function (m, s, ln) {
+    if (toast) toast.textContent = "Err L" + ln + ": " + m;
+  };
+  var COPY = {
+    en: {
+      badge: "New Dawn &#8226; 2027",
+      head: "Happy New Year",
+      pre: "Dear ",
+      defName: "Friend",
+      msg: "May this year bring bold breakthroughs, calm nights, unshakeable health, and moments that stay forever.",
+      ovLbl: "Welcoming 2027 in",
+      ovTip: "Tap anywhere to close"
+    },
+    hi: {
+      badge: "Nayi Shuruat &#8226; 2027",
+      head: "Naya Saal Mubarak",
+      pre: "Pyaare ",
+      defName: "Dost",
+      msg: "Naya saal aapke liye zabardast kamyabi, achhi sehat, sukoon aur dher saari khushiyan lekar aaye.",
+      ovLbl: "2027 aane me baaki",
+      ovTip: "Band karne ke liye tap karein"
+    }
+  };
+  var lang = "en";
+  var bEn = document.getElementById("bEn");
+  var bHi = document.getElementById("bHi");
+  var badge = document.getElementById("badge");
+  var head = document.getElementById("head");
+  var toTxt = document.getElementById("toTxt");
+  var msgTxt = document.getElementById("msgTxt");
+  var ovLbl = document.getElementById("ovLbl");
+  var ovNum = document.getElementById("ovNum");
+  var ovTip = document.getElementById("ovTip");
+  var overlay = document.getElementById("overlay");
+  var inName = document.getElementById("inName");
+  var inMsg = document.getElementById("inMsg");
+  var edBox = document.getElementById("edBox");
+  var edArr = document.getElementById("edArr");
+  var tTimer = null;
+
+  function trimStr(s) {
+    return (s || "").replace(/^\s+|\s+$/g, "");
+  }
+  function msgToast(t) {
+    toast.textContent = t;
+    if (tTimer) clearTimeout(tTimer);
+    tTimer = setTimeout(function () { toast.textContent = ""; }, 3500);
+  }
+  function getParam(k) {
+    try {
+      var s = window.location.search;
+      if (!s || s.length < 2) return "";
+      var ps = s.slice(1).split("&");
+      for (var i = 0; i < ps.length; i++) {
+        var kv = ps[i].split("=");
+        if (decodeURIComponent(kv[0]) === k) {
+          return decodeURIComponent((kv[1] || "").replace(/\+/g, " "));
+        }
+      }
+    } catch (e) {}
+    return "";
+  }
+  function sync() {
+    var n = trimStr(inName.value) || COPY[lang].defName;
+    toTxt.textContent = COPY[lang].pre + n;
+    msgTxt.textContent = trimStr(inMsg.value) || COPY[lang].msg;
+  }
+  function setLang(l, force) {
+    var cur = trimStr(inMsg.value);
+    var isDef = (!cur || cur === COPY.en.msg || cur === COPY.hi.msg);
+    lang = (l === "hi") ? "hi" : "en";
+    bEn.className = (lang === "en") ? "lbtn on" : "lbtn";
+    bHi.className = (lang === "hi") ? "lbtn on" : "lbtn";
+    badge.innerHTML = COPY[lang].badge;
+    head.textContent = COPY[lang].head;
+    ovLbl.textContent = COPY[lang].ovLbl;
+    ovTip.textContent = COPY[lang].ovTip;
+    if (force || isDef) inMsg.value = COPY[lang].msg;
+    var nm = trimStr(inName.value);
+    if (nm === COPY.en.defName || nm === COPY.hi.defName) inName.value = COPY[lang].defName;
+    sync();
+  }
+  function buildUrl() {
+    var base = window.location.href.split("?")[0].split("#")[0];
+    var n = trimStr(inName.value) || COPY[lang].defName;
+    var m = trimStr(inMsg.value);
+    var q = "?name=" + encodeURIComponent(n);
+    if (lang !== "en") q += "&lang=" + encodeURIComponent(lang);
+    if (m && m !== COPY[lang].msg) q += "&msg=" + encodeURIComponent(m);
+    return base + q;
+  }
+  function fallbackCopy(t) {
+    var ta = document.createElement("textarea");
+    ta.value = t;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      msgToast(document.execCommand("copy") ? "Link copied!" : t);
+    } catch (e) {
+      msgToast(t);
+    }
+    document.body.removeChild(ta);
+  }
+  function insideCard(el) {
+    while (el) {
+      if (el.id === "card") return true;
+      el = el.parentNode;
+    }
+    return false;
+  }
+
+  var uName = getParam("name");
+  var uMsg = getParam("msg");
+  var uLang = getParam("lang") === "hi" ? "hi" : "en";
+  if (uName) inName.value = uName.slice(0, 40);
+  if (uMsg) {
+    inMsg.value = uMsg.slice(0, 220);
+    setLang(uLang, false);
+  } else {
+    setLang(uLang, true);
+  }
+
+  bEn.onclick = function () { setLang("en", false); };
+  bHi.onclick = function () { setLang("hi", false); };
+  inName.oninput = sync;
+  inMsg.oninput = sync;
+  document.getElementById("bRst").onclick = function () {
+    inMsg.value = COPY[lang].msg;
+    sync();
+    msgToast("Default message restored");
+  };
+  document.getElementById("bEd").onclick = function () {
+    if (edBox.className.indexOf("hide") !== -1) {
+      edBox.className = "ed-box";
+      edArr.innerHTML = "&#9652;";
+    } else {
+      edBox.className = "ed-box hide";
+      edArr.innerHTML = "&#9662;";
+    }
+  };
+  document.getElementById("bCopy").onclick = function () {
+    var u = buildUrl();
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(u).then(function () {
+        msgToast("Link copied!");
+      }, function () {
+        fallbackCopy(u);
+      });
+    } else {
+      fallbackCopy(u);
+    }
+  };
+  document.getElementById("bWa").onclick = function () {
+    var n = trimStr(inName.value) || COPY[lang].defName;
+    var txt = COPY[lang].head + ", " + COPY[lang].pre + n + "!\n" + buildUrl();
+    var link = "https://wa.me/?text=" + encodeURIComponent(txt);
+    var win = window.open(link, "_blank");
+    if (!win) msgToast("Host online to open WhatsApp");
+  };
+
+  var cTimer = null;
+  function stopCd() {
+    if (cTimer) { clearInterval(cTimer); cTimer = null; }
+    overlay.className = "overlay";
+  }
+  function popNum(n) {
+    ovNum.textContent = n;
+    ovNum.className = "ov-num";
+    void ovNum.offsetWidth;
+    ovNum.className = "ov-num pop";
+  }
+  overlay.onclick = function (e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    stopCd();
+  };
+  document.getElementById("bCd").onclick = function () {
+    stopCd();
+    var c = 10;
+    overlay.className = "overlay show";
+    popNum(c);
+    cTimer = setInterval(function () {
+      c -= 1;
+      if (c > 0) {
+        popNum(c);
+      } else {
+        stopCd();
+        finale();
+      }
+    }, 1000);
+  };
+
+  var canvas = document.getElementById("fx");
+  var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+  var vw = window.innerWidth || 360;
+  var vh = window.innerHeight || 640;
+  var parts = [];
+  var stars = [];
+  var COLORS = ["#ffd97d","#ff6b9d","#67f5ff","#b8ff9c","#ffffff","#ffae52"];
+
+  function resize() {
+    vw = window.innerWidth || 360;
+    vh = window.innerHeight || 640;
+    if (!ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(vw * dpr);
+    canvas.height = Math.floor(vh * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = [];
+    for (var i = 0; i < 45; i++) {
+      stars.push({
+        x: Math.random() * vw,
+        y: Math.random() * vh,
+        r: Math.random() * 1.6 + 0.4,
+        p: Math.random() * 6.28,
+        s: Math.random() * 0.03 + 0.01
+      });
+    }
+  }
+  function burst(x, y, cnt) {
+    if (!ctx) return;
+    for (var i = 0; i < cnt; i++) {
+      var a = (Math.PI * 2 * i) / cnt + (Math.random() - 0.5) * 0.25;
+      var sp = Math.random() * 4.5 + 1.3;
+      parts.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 0.7,
+        al: 1,
+        dc: Math.random() * 0.018 + 0.012,
+        sz: Math.random() * 2.5 + 1.2,
+        cl: COLORS[Math.floor(Math.random() * COLORS.length)]
+      });
+    }
+  }
+  function finale() {
+    var cx = vw * 0.5, cy = vh * 0.28, sp = Math.min(100, vw * 0.26);
+    burst(cx, cy, 64);
+    setTimeout(function () { burst(cx - sp, cy + 36, 42); }, 180);
+    setTimeout(function () { burst(cx + sp, cy + 36, 42); }, 340);
+    setTimeout(function () { burst(cx, cy - 24, 52); }, 520);
+  }
+  document.getElementById("bFire").onclick = finale;
+  document.onclick = function (e) {
+    var t = e.target || e.srcElement;
+    if (insideCard(t) || overlay.className.indexOf("show") !== -1) return;
+    burst(e.clientX || vw * 0.5, e.clientY || vh * 0.28, 38);
+  };
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 33); };
+  function loop() {
+    if (ctx) {
+      ctx.clearRect(0, 0, vw, vh);
+      for (var i = 0; i < stars.length; i++) {
+        var st = stars[i];
+        st.p += st.s;
+        ctx.fillStyle = "rgba(255,246,214," + (0.25 + 0.6 * (0.5 + 0.5 * Math.sin(st.p))).toFixed(2) + ")";
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (var j = parts.length - 1; j >= 0; j--) {
+        var pt = parts[j];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.055;
+        pt.vx *= 0.985;
+        pt.al -= pt.dc;
+        if (pt.al <= 0) { parts.splice(j, 1); continue; }
+        ctx.globalAlpha = pt.al > 0 ? pt.al : 0;
+        ctx.fillStyle = pt.cl;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.sz, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    raf(loop);
+  }
+  resize();
+  window.onresize = resize;
+  burst(vw * 0.5, vh * 0.24, 52);
+  setInterval(function () {
+    if (document.hidden) return;
+    burst(vw * (0.18 + Math.random() * 0.64), vh * (0.12 + Math.random() * 0.32), 28);
+  }, 1800);
+  loop();
+})();
+</script>
+</body>
+</html>
